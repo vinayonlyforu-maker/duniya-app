@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b36">
+<title>DUNIYA | One World. Every Language.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101b36;color:white}
+header{padding:24px 20px;text-align:center}
+.logo{font-size:36px;font-weight:800;letter-spacing:3px}
+.tagline{color:#aab9d8;margin-top:7px}
+main{max-width:520px;margin:auto;padding:15px}
+h2{text-align:center;font-size:24px}
+.card{background:#1b2a4a;padding:18px;border-radius:18px;margin-top:18px}
+label{display:block;margin-bottom:9px;color:#c8d5ef}
+select,textarea{width:100%;padding:14px;border:0;border-radius:10px;background:#f4f7ff;color:#17223b;font-size:16px}
+textarea{height:125px;resize:vertical}
+.languages{display:grid;grid-template-columns:1fr 45px 1fr;gap:8px;align-items:center}
+.swap{border:0;background:#344b75;color:white;border-radius:50%;height:40px;font-size:20px}
+button{cursor:pointer}
+.primary{width:100%;padding:15px;margin-top:15px;background:#4c91ff;color:white;border:0;border-radius:12px;font-size:17px;font-weight:bold}
+.output{min-height:100px;background:#f4f7ff;color:#17223b;padding:15px;border-radius:10px;line-height:1.5}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tool{background:#26395d;border:1px solid #3b527c;color:white;padding:17px 8px;border-radius:13px;font-size:15px}
+footer{text-align:center;color:#9baccd;padding:30px 10px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🌍 DUNIYA</div>
+ <div class="tagline">One World. Every Language.</div>
+</header>
+<main>
+ <h2>हर भाषा अब आपकी भाषा ❤️</h2>
+ <div class="card">
+  <div class="languages">
+   <div><label>From</label>
+    <select id="from">
+     <option value="hi">हिंदी</option><option value="en">English</option>
+     <option value="mr">मराठी</option><option value="es">Spanish</option>
+     <option value="fr">French</option><option value="de">German</option>
+    </select>
+   </div>
+   <button class="swap" onclick="swapLang()">⇄</button>
+   <div><label>To</label>
+    <select id="to">
+     <option value="en">English</option><option value="hi">हिंदी</option>
+     <option value="mr">मराठी</option><option value="es">Spanish</option>
+     <option value="fr">French</option><option value="de">German</option>
+    </select>
+   </div>
+  </div>
+  <label style="margin-top:20px">अपना संदेश लिखें</label>
+  <textarea id="source" placeholder="यहाँ कुछ लिखिए..."></textarea>
+  <button class="primary" onclick="translateDemo()">Translate ✨</button>
+  <label style="margin-top:22px">अनुवाद</label>
+  <div class="output" id="result">आपका अनुवाद यहाँ दिखाई देगा...</div>
+  <div class="tools">
+   <button class="tool" onclick="copyResult()">📋 Copy</button>
+   <button class="tool" onclick="speakResult()">🔊 Listen</button>
+   <button class="tool" onclick="alert('फोटो अनुवाद अगले चरण में जोड़ा जाएगा!')">📷 Photo Translate</button>
+   <button class="tool" onclick="alert('Voice Translate अगले चरण में जोड़ा जाएगा!')">🎙️ Voice Translate</button>
+  </div>
+ </div>
+</main>
+<footer>DUNIYA © 2026<br>Connecting People Through Language</footer>
+<script>
+function swapLang(){
+ const a=document.getElementById('from'),b=document.getElementById('to');
+ const temp=a.value;a.value=b.value;b.value=temp;
+}
+function translateDemo(){
+ const text=document.getElementById('source').value.trim();
+ if(!text){alert('पहले अपना संदेश लिखिए।');return;}
+ document.getElementById('result').innerText='यह शुरुआती डेमो है। वास्तविक AI अनुवाद सेवा अगले चरण में जोड़ी जाएगी।';
+}
+function copyResult(){
+ const text=document.getElementById('result').innerText;
+ if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('Copied!')).catch(()=>alert('कॉपी नहीं हो पाया।'));}
+ else{alert('इस ब्राउजर में कॉपी सुविधा उपलब्ध नहीं है।');}
+}
+function speakResult(){
+ const text=document.getElementById('result').innerText;
+ if('speechSynthesis' in window){const msg=new SpeechSynthesisUtterance(text);speechSynthesis.speak(msg);}
+ else{alert('Voice सुविधा उपलब्ध नहीं है।');}
+}
+</script>
+</body>
+</html>
